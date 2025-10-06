@@ -5,6 +5,7 @@ sap.ui.define([
 ], function (Controller, MessageBox, MessageToast) {
     "use strict";
 
+    
     return Controller.extend("practice.ui5.project1.controller.View1", {
 
         onInit: function () {
