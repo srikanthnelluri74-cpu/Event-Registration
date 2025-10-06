@@ -1,0 +1,85 @@
+<mvc:View
+    controllerName="practice.ui5.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page id="eventRegPage" title="Event Registration" class="sapUiContentPadding">
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button id="btnRegister" 
+                        text="Register Now"
+                        press=".onSubmit"
+                        enabled="{= ${regModel>/formValid} === true }"
+                        type="Accept"
+                        icon="sap-icon://add-contact"/>
+            </Toolbar>
+        </footer>
+
+        <VBox id="mainVBox22" width="100%" class="sapUiSmallMargin" fitContainer="true">
+
+            <Panel id="participantPanel" headerText="Participant Registration" expandable="false" height="320px" class="sapUiSmallMarginBottom">
+                <form:SimpleForm
+                    id="participantForm"
+                    layout="ResponsiveGridLayout"
+                    width="100%"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    columnsL="2"
+                    columnsM="2">
+
+                    <Label text="Full Name"/>
+                    <Input id="inpName" value="{regModel>/participantName}" liveChange=".onNameChange"/>
+
+                    <Label text="Email"/>
+                    <Input id="inpEmail" value="{regModel>/email}" liveChange=".onEmailChange" change=".onEmailChange"/>
+
+                    <Label text="Phone"/>
+                    <Input id="inpPhone" value="{regModel>/phone}" liveChange=".onPhoneChange"/>
+
+                    <Label text="Number of Seats"/>
+                    <ComboBox id="cmbSeats" selectedKey="{regModel>/seats}" change=".onSeatsChange">
+                        <core:Item key="1" text="1"/>
+                        <core:Item key="2" text="2"/>
+                        <core:Item key="3" text="3"/>
+                        <core:Item key="4" text="4"/>
+                        <core:Item key="5" text="5"/>
+                    </ComboBox>
+
+                    <Label text="Select Event"/>
+                    <ComboBox id="cmbEvent"
+                              selectedKey="{regModel>/selectedEvent/eventName}"
+                              selectionChange=".onEventChange"
+                              items="{path: 'eventModel>/events'}">
+                        <core:Item key="{eventModel>eventName}" text="{eventModel>eventName}"/>
+                    </ComboBox>
+
+                    <Label text="Available Seats"/>
+                    <Text id="txtAvailableSeats" text="{regModel>/selectedEvent/availableSeats}"/>
+
+                </form:SimpleForm>
+            </Panel>
+
+            <Panel id="summaryPanel" headerText="Registration Summary" expandable="false" class="sapUiSmallMarginBottom">
+                <Text id="txtSummary" text="{regModel>/summaryText}" wrapping="true"/>
+            </Panel>
+
+            <Panel id="registrationsPanel" headerText="All Registrations" expandable="false">
+                <List id="lstRegistrations" items="{regModel>/registrations}">
+                    <CustomListItem>
+                        <VBox>
+                            <Title text="{regModel>participantName}" level="H4"/>
+                            <Text text="{regModel>selectedEvent/eventName} | Category: {regModel>selectedEvent/category}"/>
+                            <Text text="Seats: {regModel>seats} | Total: {regModel>totalCost} INR"/>
+                            <Text text="Date: {regModel>selectedEvent/date}, Location: {regModel>selectedEvent/location}"/>
+                        </VBox>
+                    </CustomListItem>
+                </List>
+            </Panel>
+
+        </VBox>
+    </Page>
+</mvc:View>

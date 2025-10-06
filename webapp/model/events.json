@@ -1,0 +1,14 @@
+{
+  "events": [
+    { "eventName": "UI5 Workshop", "date": "2025-10-15", "location": "Mumbai", "availableSeats": 50, "price": 1500, "category": "Workshop" },
+    { "eventName": "Fiori Seminar", "date": "2025-11-05", "location": "Bangalore", "availableSeats": 30, "price": 1200, "category": "Seminar" },
+    { "eventName": "SAP Tech Conference", "date": "2025-12-01", "location": "Delhi", "availableSeats": 100, "price": 2000, "category": "Conference" },
+    { "eventName": "ABAP Deep Dive", "date": "2025-10-20", "location": "Hyderabad", "availableSeats": 40, "price": 1000, "category": "Workshop" },
+    { "eventName": "HANA Analytics", "date": "2025-11-12", "location": "Chennai", "availableSeats": 60, "price": 1800, "category": "Workshop" },
+    { "eventName": "Fiori Design Thinking", "date": "2025-10-25", "location": "Pune", "availableSeats": 25, "price": 1400, "category": "Seminar" },
+    { "eventName": "SAP Integration", "date": "2025-12-10", "location": "Mumbai", "availableSeats": 35, "price": 1600, "category": "Workshop" },
+    { "eventName": "Cloud Migration", "date": "2025-11-20", "location": "Bangalore", "availableSeats": 50, "price": 2200, "category": "Conference" },
+    { "eventName": "SAP Security Seminar", "date": "2025-12-05", "location": "Delhi", "availableSeats": 30, "price": 1300, "category": "Seminar" },
+    { "eventName": "UI5 & Fiori Hackathon", "date": "2025-11-30", "location": "Chennai", "availableSeats": 20, "price": 1000, "category": "Workshop" }
+  ]
+}

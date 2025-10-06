@@ -1,0 +1,59 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "practice.ui5.project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "0.0.1" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}"
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "practice.ui5.project1.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.140.0",
+      "libs": { "sap.m": {}, "sap.ui.core": {}, "sap.ui.layout": {} }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "practice.ui5.project1.i18n.i18n" }
+      },
+      "eventModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/events.json"
+      },
+      "regModel": {
+        "type": "sap.ui.model.json.JSONModel"
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "practice.ui5.project1.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        { "name": "first", "pattern": "", "target": "first" },
+        { "name": "view1", "pattern": "view1", "target": "view1" }
+      ],
+      "targets": {
+        "first": { "viewName": "first", "id": "first" },
+        "view1": { "viewName": "View1", "id": "view1" }
+      }
+    }
+  }
+}
